@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom'; // <--- IMPORT THIS
 import Logo from './Logo';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
@@ -12,17 +13,19 @@ const Footer = () => {
              <Logo />
           </div>
           <p className="text-sm leading-relaxed max-w-xs">
-            Code. Innovate. Evolve. We provide comprehensive IT solutions tailored to your business needs.
-          </p>
+    <span className="font-semibold block mb-1">Code. Innovate. Evolve.</span>
+    We provide comprehensive IT solutions tailored to your business needs.
+  </p>
         </div>
 
         {/* Quick Links */}
         <div>
           <h3 className="text-white font-semibold mb-4">Company</h3>
           <ul className="space-y-2 text-sm">
-            <li><a href="/about" className="hover:text-brand-primary">About Us</a></li>
-            <li><a href="/career" className="hover:text-brand-primary">Careers</a></li>
-            <li><a href="/contact" className="hover:text-brand-primary">Contact</a></li>
+            {/* UPDATED LINKS BELOW: Changed <a> to <Link> and removed .html */}
+            <li><Link to="/about" className="hover:text-brand-primary">About Us</Link></li>
+            <li><Link to="/career" className="hover:text-brand-primary">Careers</Link></li>
+            <li><Link to="/contact" className="hover:text-brand-primary">Contact</Link></li>
           </ul>
         </div>
 

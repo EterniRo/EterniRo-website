@@ -1,7 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Briefcase } from 'lucide-react';
+import HiringModal from '../components/HiringModal';
 
 const Career = () => {
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleViewDetails = () => {
+    setIsModalOpen(true); // Open modal instead of alert
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,6 +26,7 @@ const Career = () => {
             title="Frontend Developer (React)" 
             type="Full-Time / Remote"
             desc="We are looking for a React specialist with a keen eye for UI/UX and experience in Tailwind CSS."
+            onOpenModal={handleViewDetails}
           />
           
           {/* Job Card 2 */}
@@ -25,6 +34,7 @@ const Career = () => {
             title=".NET Backend Engineer" 
             type="Contract / Hybrid"
             desc="Seeking an expert in ASP.NET Core and SQL Server to handle robust enterprise architectures."
+            onOpenModal={handleViewDetails}
           />
 
           {/* No Openings Message (Optional, if you don't have jobs yet) */}
@@ -37,11 +47,19 @@ const Career = () => {
           </div>
         </div>
       </div>
+
+      <HiringModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
+
     </div>
   );
 };
 
-const JobCard = ({ title, type, desc }) => (
+
+
+const JobCard = ({ title, type, desc, onOpenModal }) => (
   <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-brand-primary transition-colors cursor-pointer">
     <div>
       <div className="flex items-center gap-3 mb-2">
@@ -52,7 +70,10 @@ const JobCard = ({ title, type, desc }) => (
     </div>
     <div className="flex flex-col items-end gap-2 min-w-max">
       <span className="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">{type}</span>
-      <button className="text-brand-primary font-semibold text-sm hover:underline">View Details</button>
+      <button 
+            onClick={onOpenModal}
+            className="text-brand-primary font-semibold text-sm hover:underline"
+          >View Details</button>
     </div>
   </div>
 );
