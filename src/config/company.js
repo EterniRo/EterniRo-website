@@ -3,11 +3,11 @@
 // Google Play / Apple developer accounts exactly.
 export const COMPANY = {
   brand: 'EterniRo',
-  legalName: 'Eterniro Pvt. Ltd.',
-  // TODO before going live: the registered office address exactly as on the D-U-N-S record
-  registeredAddress: ['Pune, Maharashtra', 'India'],
+  legalName: 'Eterniro Private Limited',
+  // Registered office, as on the D-U-N-S record
+  registeredAddress: ['A3-1302 K Town Society, Kiwale', 'Pimpri Chinchwad, Maharashtra 412101', 'India'],
   // Company Identification Number (MCA); shown in the footer when set
-  cin: '',
+  cin: 'U62013PN2026PTC251643',
   email: 'contact@eterniro.com',
   privacyEmail: 'contact@eterniro.com',
   careersEmail: 'careers@eterniro.com',

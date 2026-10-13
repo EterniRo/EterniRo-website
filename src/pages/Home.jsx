@@ -7,7 +7,7 @@ import usePageMeta from '../hooks/usePageMeta';
 const Home = () => {
   usePageMeta(
     null,
-    'Eterniro Pvt. Ltd. builds business software: EterniRo Field Force for pharma field teams, custom web apps and process automation. Based in Pune, India.',
+    'Eterniro Private Limited builds business software: EterniRo Field Force for pharma field teams, custom web apps and process automation. Based in Pune, India.',
   );
 
   return (

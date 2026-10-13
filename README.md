@@ -1,6 +1,6 @@
 # eterniro.com
 
-Company website of Eterniro Pvt. Ltd. — React 19, Vite, Tailwind CSS, React Router. Hosted on Vercel.
+Company website of Eterniro Private Limited — React 19, Vite, Tailwind CSS, React Router. Hosted on Vercel.
 
 ```bash
 npm install
