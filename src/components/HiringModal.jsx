@@ -18,8 +18,9 @@ const HiringModal = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
           <h3 className="text-lg font-semibold text-gray-900">Application Status</h3>
-          <button 
+          <button
             onClick={onClose}
+            aria-label="Close"
             className="text-gray-400 hover:text-gray-500 transition-colors"
           >
             <X size={20} />
@@ -29,12 +30,12 @@ const HiringModal = ({ isOpen, onClose }) => {
         {/* Body */}
         <div className="p-6">
           <div className="flex items-start gap-4">
-            <div className="bg-blue-50 p-2 rounded-full">
+            <div className="bg-brand-50 p-2 rounded-full">
               <AlertCircle className="text-brand-primary" size={24} />
             </div>
             <div>
               <p className="text-gray-600 leading-relaxed">
-                Current openings are closed. Please check back later or follow our page for future updates.
+                This opening is closed. Please check back later, or email your resume for future opportunities.
               </p>
             </div>
           </div>
@@ -44,7 +45,7 @@ const HiringModal = ({ isOpen, onClose }) => {
         <div className="flex justify-end p-4 border-t border-gray-100 bg-gray-50 rounded-b-lg">
           <button 
             onClick={onClose}
-            className="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded hover:bg-brand-dark transition-colors shadow-sm"
+            className="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded hover:bg-brand-hover transition-colors shadow-sm"
           >
             Understood
           </button>

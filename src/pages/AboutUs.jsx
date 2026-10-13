@@ -1,15 +1,22 @@
 import React from 'react';
-import { Award, Users, Code, TrendingUp, CheckCircle } from 'lucide-react';
+import { Users, Code, TrendingUp, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { COMPANY, PRODUCT } from '../config/company';
+import usePageMeta from '../hooks/usePageMeta';
 
 const AboutUs = () => {
+  usePageMeta(
+    'About us',
+    `${COMPANY.legalName} is a software company in Pune, India, and the maker of ${PRODUCT.name}.`,
+  );
+
   return (
     <div className="bg-white">
       {/* Hero Section */}
       <section className="relative bg-brand-dark text-white py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Building Digital Excellence, <span className="text-brand-primary">Together.</span>
+            Building Digital Excellence, <span className="text-brand-accent">Together.</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             We are more than just developers; we are your strategic technical partners. 
@@ -25,9 +32,13 @@ const AboutUs = () => {
           <div>
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Who We Are</h2>
             <p className="text-gray-600 mb-4 leading-relaxed">
-              EterniRo Solutions was founded on a simple premise: <strong>Expertise shouldn't come with a prohibitive price tag</strong>. </p>
+              EterniRo ({COMPANY.legalName}) was founded on a simple premise: <strong>Expertise shouldn't come with a prohibitive price tag</strong>. </p>
             <p className="text-gray-600 mb-4 leading-relaxed">
               We are a team of seasoned software engineers, architects, and designers with a proven track record of transforming complex challenges into intuitive digital products. We don't just write code; we understand your business goals and align our technology to meet them.
+            </p>
+            <p className="text-gray-600 mb-4 leading-relaxed">
+              We also build our own products. <Link to="/field-force" className="text-brand-primary font-semibold hover:underline">{PRODUCT.name}</Link> helps
+              pharma companies run their field sales teams: attendance, doctor visits, tour plans, daily call reports, orders and expenses.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="flex items-start gap-3">
@@ -95,7 +106,7 @@ const AboutUs = () => {
         </p>
         <Link 
           to="/contact" 
-          className="inline-block bg-brand-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-dark transition-colors shadow-lg hover:shadow-xl"
+          className="inline-block bg-brand-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-hover transition-colors shadow-lg hover:shadow-xl"
         >
           Let's Talk
         </Link>

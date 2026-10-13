@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Briefcase } from 'lucide-react';
 import HiringModal from '../components/HiringModal';
+import { COMPANY } from '../config/company';
+import usePageMeta from '../hooks/usePageMeta';
 
 const Career = () => {
+  usePageMeta('Careers', 'Careers at EterniRo. See our openings or send your resume for future opportunities.');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleViewDetails = () => {
-    setIsModalOpen(true); // Open modal instead of alert
+    setIsModalOpen(true);
   };
 
   return (
@@ -21,59 +24,61 @@ const Career = () => {
         </div>
 
         <div className="space-y-6">
-          {/* Job Card 1 */}
-          <JobCard 
-            title="Frontend Developer (React)" 
+          <JobCard
+            title="Frontend Developer (React)"
             type="Full-Time / Remote"
             desc="We are looking for a React specialist with a keen eye for UI/UX and experience in Tailwind CSS."
-            onOpenModal={handleViewDetails}
-          />
-          
-          {/* Job Card 2 */}
-          <JobCard 
-            title=".NET Backend Engineer" 
-            type="Contract / Hybrid"
-            desc="Seeking an expert in ASP.NET Core and SQL Server to handle robust enterprise architectures."
+            closed
             onOpenModal={handleViewDetails}
           />
 
-          {/* No Openings Message (Optional, if you don't have jobs yet) */}
-           <div className="p-8 bg-white rounded-xl shadow-sm text-center border border-gray-200 mt-8">
+          <JobCard
+            title=".NET Backend Engineer"
+            type="Contract / Hybrid"
+            desc="Seeking an expert in ASP.NET Core and SQL Server to handle robust enterprise architectures."
+            closed
+            onOpenModal={handleViewDetails}
+          />
+
+          <div className="p-8 bg-white rounded-xl shadow-sm text-center border border-gray-200 mt-8">
             <h3 className="text-lg font-semibold text-gray-800">Don't see a fit?</h3>
             <p className="text-gray-500 mt-2 mb-6">We are growing fast. Send your resume for future opportunities.</p>
-            <a href="mailto:careers@eterniro.com" className="px-6 py-2 bg-brand-dark text-white rounded-lg hover:bg-black transition">
+            <a href={`mailto:${COMPANY.careersEmail}`} className="px-6 py-2 bg-brand-dark text-white rounded-lg hover:bg-black transition">
               Email Resume
             </a>
           </div>
         </div>
       </div>
 
-      <HiringModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+      <HiringModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
       />
 
     </div>
   );
 };
 
-
-
-const JobCard = ({ title, type, desc, onOpenModal }) => (
-  <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-brand-primary transition-colors cursor-pointer">
+const JobCard = ({ title, type, desc, closed, onOpenModal }) => (
+  <div className={`bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-colors ${closed ? 'opacity-80' : 'hover:border-brand-primary'}`}>
     <div>
       <div className="flex items-center gap-3 mb-2">
-        <Briefcase size={18} className="text-brand-primary" />
+        <Briefcase size={18} className={closed ? 'text-gray-400' : 'text-brand-primary'} />
         <h3 className="text-xl font-bold text-brand-dark">{title}</h3>
       </div>
       <p className="text-gray-600 max-w-xl">{desc}</p>
     </div>
-    <div className="flex flex-col items-end gap-2 min-w-max">
-      <span className="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">{type}</span>
-      <button 
-            onClick={onOpenModal}
-            className="text-brand-primary font-semibold text-sm hover:underline"
-          >View Details</button>
+    <div className="flex flex-col items-start md:items-end gap-2 min-w-max">
+      <div className="flex items-center gap-2">
+        {closed && (
+          <span className="text-xs font-semibold bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Closed</span>
+        )}
+        <span className="text-xs font-semibold bg-brand-50 text-brand-hover px-3 py-1 rounded-full">{type}</span>
+      </div>
+      <button
+        onClick={onOpenModal}
+        className="text-brand-primary font-semibold text-sm hover:underline"
+      >View Details</button>
     </div>
   </div>
 );

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eterniro.com/sitemap.xml
