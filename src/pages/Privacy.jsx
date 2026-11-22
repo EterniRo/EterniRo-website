@@ -17,7 +17,7 @@ const Privacy = () => {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="13 October 2026"
+      updated="22 November 2026"
       intro={
         <>
           <p>
@@ -79,11 +79,17 @@ const Privacy = () => {
               <li>When you punch in and punch out for the day, and when you check in and out of a visit.</li>
               <li>When you add or update the location of a doctor, chemist or stockist.</li>
               <li>
-                <strong>While you are punched in (on duty)</strong>, the app records your location about every
-                five minutes, including when the app is in the background, together with location accuracy,
-                speed, altitude and your phone's battery level. On Android a notification is shown while this is
-                running. <strong>Tracking stops when you punch out</strong>; the app does not track you when you
-                are off duty.
+                <strong>While you are punched in (on duty)</strong>, the app records your location — about every
+                100 metres while you are travelling, and about every five minutes while you stay in one place —
+                including when the app is in the background or the screen is off, together with location
+                accuracy, speed, altitude and your phone's battery level. On Android a notification is shown while
+                this is running. <strong>Tracking stops when you punch out</strong>; the app does not track you
+                when you are off duty. If you forget to punch out, your work day is closed automatically at the
+                end of the day and tracking stops then.
+              </li>
+              <li>
+                If there is no network, locations, visits and photos are kept on your phone and sent when the
+                connection returns. They are removed from the phone once sent.
               </li>
             </List>
           </Item>
@@ -114,6 +120,7 @@ const Privacy = () => {
         <List>
           <Item>To run {PRODUCT.name} for your employer: attendance, visit records, reports, approvals, order booking and expense reimbursement.</Item>
           <Item>To let your managers see your field activity, including your location while you are on duty, and to check visits against the places visited.</Item>
+          <Item>To work out the distance you travel on duty, for your employer's travel allowance, and to tell you when your phone's settings stop location from being recorded.</Item>
           <Item>To keep accounts secure: sign-in, the one-device lock, and blocking repeated wrong passwords.</Item>
           <Item>To send service emails, such as password resets and approval notices.</Item>
           <Item>To provide support, fix problems and keep backups so data is not lost.</Item>
@@ -154,7 +161,9 @@ const Privacy = () => {
           Data in {PRODUCT.name} is kept while your employer uses the service, or until your employer or you
           ask for it to be deleted (see <Link to="/delete-account" className="text-brand-primary font-semibold hover:underline">Delete your account</Link>).
           Records your employer must keep by law, such as approved expense claims and orders, may be kept for
-          as long as the law requires. Backups are kept for up to 12 months and then deleted automatically.
+          as long as the law requires. Detailed on-duty location points are deleted after 3 months (kept longer
+          only until that month's travel claim is approved); the distance travelled each day is kept with your
+          expense records. Backups are kept for up to 12 months and then deleted automatically.
           Website messages are kept as long as needed to deal with your enquiry.
         </p>
       </Section>
