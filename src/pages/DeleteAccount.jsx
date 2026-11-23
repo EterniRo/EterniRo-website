@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LegalPage, Section, List, Item } from '../components/LegalPage';
 import { COMPANY, PRODUCT, legalNameNoDot } from '../config/company';
 import usePageMeta from '../hooks/usePageMeta';
 
 const SUBJECT = `Delete my ${PRODUCT.name} account`;
+const BODY = [
+  `Please delete my ${PRODUCT.name} account and its personal data.`,
+  '',
+  'Full name: ',
+  'Company name: ',
+  'Registered mobile number: ',
+].join('\n');
 
 const DeleteAccount = () => {
   usePageMeta(
@@ -12,7 +19,37 @@ const DeleteAccount = () => {
     `How to ask ${COMPANY.legalName} to delete your ${PRODUCT.name} account and personal data, what is deleted and what is kept.`,
   );
 
-  const mailto = `mailto:${COMPANY.privacyEmail}?subject=${encodeURIComponent(SUBJECT)}`;
+  const [copied, setCopied] = useState(false);
+
+  const to = COMPANY.privacyEmail;
+  const subject = encodeURIComponent(SUBJECT);
+  const body = encodeURIComponent(BODY);
+  const mailto = `mailto:${to}?subject=${subject}&body=${body}`;
+  // Web-mail fallbacks: a mailto link does nothing on a computer with no mail app set up.
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${subject}&body=${body}`;
+  const outlook = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(to)}&subject=${subject}&body=${body}`;
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(to);
+    } catch {
+      // Older browsers / non-secure contexts: select-and-copy fallback.
+      const ta = document.createElement('textarea');
+      ta.value = to;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch { /* ignore */ }
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const secondaryBtn =
+    'inline-block px-5 py-3 border border-brand-primary text-brand-primary font-semibold rounded-lg hover:bg-brand-primary hover:text-white transition-colors';
 
   return (
     <LegalPage
@@ -46,12 +83,27 @@ const DeleteAccount = () => {
           We will confirm the request with you, let your employer know, and confirm to you by email when
           the deletion is complete — within 30 days of confirming your request.
         </p>
-        <a
-          href={mailto}
-          className="inline-block mt-2 px-6 py-3 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-hover transition-colors"
-        >
-          Email a deletion request
-        </a>
+        <div className="flex flex-wrap gap-3 mt-2">
+          <a
+            href={mailto}
+            className="inline-block px-6 py-3 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-hover transition-colors"
+          >
+            Email a deletion request
+          </a>
+          <a href={gmail} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
+            Open in Gmail
+          </a>
+          <a href={outlook} target="_blank" rel="noopener noreferrer" className={secondaryBtn}>
+            Open in Outlook
+          </a>
+          <button type="button" onClick={copyAddress} className={secondaryBtn}>
+            {copied ? 'Copied!' : 'Copy email address'}
+          </button>
+        </div>
+        <p className="text-sm text-gray-500" aria-live="polite">
+          If the button doesn't open your email app, use Gmail or Outlook above, or send an email yourself
+          to <strong>{to}</strong> with the subject "{SUBJECT}".
+        </p>
       </Section>
 
       <Section id="deleted" title="What is deleted">
