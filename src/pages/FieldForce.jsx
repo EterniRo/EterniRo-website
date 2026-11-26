@@ -5,7 +5,7 @@ import {
   CheckCircle2, Navigation, BarChart3, Users, Settings2, FileSpreadsheet, Smartphone, ShieldCheck, Globe2, LogIn,
 } from 'lucide-react';
 import { StackedLogo } from '../components/Logo';
-import { PRODUCT } from '../config/company';
+import { GOOGLE_PLAY_BADGE, PRODUCT } from '../config/company';
 import usePageMeta from '../hooks/usePageMeta';
 
 const REP_FEATURES = [
@@ -65,6 +65,17 @@ const FieldForce = () => {
                 <LogIn size={18} /> Customer sign in
               </a>
             </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={PRODUCT.androidUrl} target="_blank" rel="noopener noreferrer" className="-ml-3 shrink-0">
+                <img src={GOOGLE_PLAY_BADGE} alt="Get it on Google Play" className="h-16 w-auto" />
+              </a>
+              <p className="text-sm text-gray-600 max-w-xs">
+                The Android app for your reps. They sign in with the account your company creates for them.
+              </p>
+            </div>
+            <p className="mt-2 text-xs text-gray-400">
+              Google Play and the Google Play logo are trademarks of Google LLC.
+            </p>
           </div>
           <div className="hidden lg:flex justify-center">
             <StackedLogo className="h-64 w-auto" />
@@ -75,7 +86,7 @@ const FieldForce = () => {
       {/* How it fits together */}
       <section className="py-16 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
-          <Pillar icon={<Smartphone />} title="Mobile app for reps" desc="Android app for medical representatives, built for a day on the road." />
+          <Pillar icon={<Smartphone />} title="Mobile app for reps" desc="Android app for medical representatives on Google Play, built for a day on the road." />
           <Pillar icon={<Globe2 />} title="Web portal for managers" desc="Approvals, live tracking and reports for managers and admins in the browser." />
           <Pillar icon={<ShieldCheck />} title="Each company kept separate" desc="Every customer's data is kept apart from every other customer's." />
         </div>

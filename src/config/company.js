@@ -21,4 +21,10 @@ export const legalNameNoDot = () => COMPANY.legalName.replace(/\.$/, '');
 export const PRODUCT = {
   name: 'EterniRo Field Force',
   portalUrl: 'https://mr.eterniro.com',
+  // The reps' Android app on Google Play (live since 2026-11-26)
+  androidUrl: 'https://play.google.com/store/apps/details?id=com.eterniro.fieldforce',
 };
+
+// Google's official badge artwork, used unmodified per its badge guidelines
+export const GOOGLE_PLAY_BADGE =
+  'https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png';
